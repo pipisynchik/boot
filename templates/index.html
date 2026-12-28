@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(135deg,#180b20,#45152d,#170b20);
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+main{padding:25px;width:100%;max-width:500px}
+h1{color:#ff8eae}
+p{color:#ffd4e1}
+.heart{
+font-size:35px;
+line-height:1.5;
+max-width:350px;
+margin:25px auto;
+color:#ff6b9b;
+overflow-wrap:anywhere;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{ text-shadow:0 0 5px #ff477e}
+to{ text-shadow:0 0 20px #ff477e,0 0 35px #ff477e}
+}
+button{
+background:#ff477e;
+border:0;
+padding:15px 28px;
+border-radius:30px;
+color:white;
+font-size:17px;
+cursor:pointer;
+}
+#words{font-size:14px;color:#ffd4e1}
+</style>
+</head>
+<body>
+<main>
+<h1>Для самого дорогого человека ❤️</h1>
+<p>Я приготовил кое-что особенное для тебя...</p>
+<div class="heart" id="heart">❤️</div>
+<p id="words">0 слов любви</p>
+<button onclick="start()">Открыть ❤️</button>
+</main>
+<script>
+const love=[
+"Я люблю тебя","I love you","Te amo",
+"Je t'aime","Ich liebe dich","Ti amo",
+"愛してる","사랑해","Я цябе кахаю",
+"Eu te amo","Seni seviyorum","Обичам те",
+"Я тебя люблю","Kocham cię","Amo-te",
+"Ik hou van jou","Σ'αγαπώ","Яратам сине",
+"אני אוהב אותך","أحبك","Mahal kita"
+];
+let i=0;
+function start(){
+if(i>=love.length)return;
+document.getElementById("heart").innerHTML=
+love.slice(0,++i).join(" ❤️ ");
+document.getElementById("words").textContent=
+i+" из "+love.length+" признаний";
+}
+</script>
+</body>
+</html>
